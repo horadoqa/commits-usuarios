@@ -1,0 +1,117 @@
+{
+    "quantidade": 16,
+    "usuarios": [
+        {
+            "nome": "Fulano da Silva Sauro 1234",
+            "email": "beltrano2@qa.com.br",
+            "password": "teste1234",
+            "administrador": "false",
+            "_id": "0uxuPY0cbmQhpEz1"
+        },
+        {
+            "password": "teste",
+            "administrador": "true",
+            "nome": "Fulano Testes Tres",
+            "email": "fulanoteste3@qa.com.br",
+            "_id": "16neirAzc3Oc1GUH"
+        },
+        {
+            "nome": "Eula Schroeder",
+            "email": "clarence.hagenes@yahoo.com",
+            "password": "a@7T^uXjB&1l85E93",
+            "administrador": "false",
+            "_id": "34IxH8IpVTBWVQ61"
+        },
+        {
+            "nome": "Actualizado Cindy Schimmel",
+            "email": "hildegarde.bode@example.com",
+            "password": "vowpsfvk2ml",
+            "administrador": "true",
+            "_id": "HfcHzf6eCMwyK9qP"
+        },
+        {
+            "nome": "testecypress",
+            "email": "testecypress@qa.com",
+            "password": "teste123",
+            "administrador": "false",
+            "_id": "NTdsEwWHDY6naPCG"
+        },
+        {
+            "nome": "Starr Bosco",
+            "email": "belia.nicolas@gmail.com",
+            "password": "ljT!8ng@*Pd&",
+            "administrador": "true",
+            "_id": "PD6BgcbhRbPRBIkC"
+        },
+        {
+            "nome": "Fulano da Silva",
+            "email": "beltrano@qa.com.br",
+            "password": "teste",
+            "administrador": "true",
+            "_id": "Wrs1HYhl0X0GP5IA"
+        },
+        {
+            "nome": "Fern Huel",
+            "email": "Norwood.Borer@yahoo.com",
+            "password": "123456",
+            "administrador": "true",
+            "_id": "YW4EQwgkVdmk0c15"
+        },
+        {
+            "nome": "Usuario Atualizado",
+            "password": "atualizado123",
+            "administrador": "false",
+            "email": "invalidid1779384392887@qa.com.br",
+            "_id": "cpa7E4ZqoPxUlEyF"
+        },
+        {
+            "nome": "Admin QA Automacao",
+            "email": "fulano@qa.com",
+            "password": "teste",
+            "administrador": "true",
+            "_id": "dMqORrQuI6vHm18K"
+        },
+        {
+            "nome": "Usuario Atualizado",
+            "password": "atualizado123",
+            "administrador": "false",
+            "email": "invalidid1779384008222@qa.com.br",
+            "_id": "he4ESjoOgNdvsHIj"
+        },
+        {
+            "nome": "Fulaninha da Silva Sauro",
+            "email": "fulaninha@qa.com.br",
+            "password": "nova-senha",
+            "administrador": "true",
+            "_id": "nNyqclijbtyKxdx5"
+        },
+        {
+            "nome": "Usuario Atualizado",
+            "password": "atualizado123",
+            "administrador": "false",
+            "email": "invalidid1779384346918@qa.com.br",
+            "_id": "nWyYWjTTpjWUr0ea"
+        },
+        {
+            "nome": "Gustavo",
+            "email": "gustavotmoura123@gmail.com",
+            "password": "12345",
+            "administrador": "true",
+            "_id": "xxd4GtqHWWw8G5O5"
+        },
+        {
+            "nome": "Usuario Atualizado",
+            "password": "atualizado123",
+            "administrador": "false",
+            "email": "invalidid1779384093434@qa.com.br",
+            "_id": "zPFgIAOzSzvLPZrn"
+        },
+        {
+            "nome": "Ian Weissnat DVM",
+            "email": "Carole_Ebert@hotmail.com",
+            "password": "123456",
+            "administrador": "true",
+            "_id": "zQmpw2ghT02a9QFE"
+        }
+    ]
+}
