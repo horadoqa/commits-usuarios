@@ -1,43 +1,101 @@
+from dataclasses import dataclass
+from typing import List
 import json
 
 
-def carregar_usuarios(caminho_arquivo):
-    with open(caminho_arquivo, "r", encoding="utf-8") as arquivo:
-        dados = json.load(arquivo)
-
-    return dados["usuarios"]
-
-
-def filtrar_administradores(usuarios):
-    return [
-        usuario
-        for usuario in usuarios
-        if usuario["administrador"] == "true"
-    ]
+@dataclass
+class Usuario:
+    nome: str
+    email: str
+    password: str
+    administrador: bool
+    user_id: str
 
 
-def ordenar_por_nome(usuarios):
-    return sorted(
-        usuarios,
-        key=lambda usuario: usuario["nome"]
-    )
+class UsuarioRepository:
+
+    @staticmethod
+    def carregar(caminho_arquivo: str) -> List[Usuario]:
+
+        with open(
+            caminho_arquivo,
+            "r",
+            encoding="utf-8"
+        ) as arquivo:
+
+            dados = json.load(arquivo)
+
+        return [
+            Usuario(
+                nome=item["nome"],
+                email=item["email"],
+                password=item["password"],
+                administrador=item["administrador"] == "true",
+                user_id=item["_id"]
+            )
+            for item in dados["usuarios"]
+        ]
 
 
-def exibir_usuarios(usuarios):
-    for usuario in usuarios:
-        print(
-            f'{usuario["nome"]} - {usuario["email"]}'
+class UsuarioService:
+
+    @staticmethod
+    def obter_administradores(
+        usuarios: List[Usuario]
+    ) -> List[Usuario]:
+
+        return [
+            usuario
+            for usuario in usuarios
+            if usuario.administrador
+        ]
+
+    @staticmethod
+    def ordenar_por_nome(
+        usuarios: List[Usuario]
+    ) -> List[Usuario]:
+
+        return sorted(
+            usuarios,
+            key=lambda usuario: usuario.nome
         )
 
 
-def main():
-    usuarios = carregar_usuarios("usuarios.json")
+class UsuarioView:
 
-    admins = filtrar_administradores(usuarios)
+    @staticmethod
+    def exibir(
+        usuarios: List[Usuario]
+    ) -> None:
 
-    admins_ordenados = ordenar_por_nome(admins)
+        for usuario in usuarios:
+            print(
+                f"{usuario.nome} | "
+                f"{usuario.email}"
+            )
 
-    exibir_usuarios(admins_ordenados)
+
+def main() -> None:
+
+    usuarios = UsuarioRepository.carregar(
+        "usuarios.json"
+    )
+
+    administradores = (
+        UsuarioService.obter_administradores(
+            usuarios
+        )
+    )
+
+    administradores_ordenados = (
+        UsuarioService.ordenar_por_nome(
+            administradores
+        )
+    )
+
+    UsuarioView.exibir(
+        administradores_ordenados
+    )
 
 
 if __name__ == "__main__":
