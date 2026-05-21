@@ -1,20 +1,44 @@
 import json
 
-arquivo = open("usuarios.json", "r", encoding="utf-8")
 
-dados = json.load(arquivo)
+def carregar_usuarios(caminho_arquivo):
+    with open(caminho_arquivo, "r", encoding="utf-8") as arquivo:
+        dados = json.load(arquivo)
 
-arquivo.close()
+    return dados["usuarios"]
 
-usuarios = dados["usuarios"]
 
-admins = []
+def filtrar_administradores(usuarios):
+    return [
+        usuario
+        for usuario in usuarios
+        if usuario["administrador"] == "true"
+    ]
 
-for u in usuarios:
-    if u["administrador"] == "true":
-        admins.append(u)
 
-admins.sort(key=lambda x: x["nome"])
+def ordenar_por_nome(usuarios):
+    return sorted(
+        usuarios,
+        key=lambda usuario: usuario["nome"]
+    )
 
-for admin in admins:
-    print(admin["nome"])
+
+def exibir_usuarios(usuarios):
+    for usuario in usuarios:
+        print(
+            f'{usuario["nome"]} - {usuario["email"]}'
+        )
+
+
+def main():
+    usuarios = carregar_usuarios("usuarios.json")
+
+    admins = filtrar_administradores(usuarios)
+
+    admins_ordenados = ordenar_por_nome(admins)
+
+    exibir_usuarios(admins_ordenados)
+
+
+if __name__ == "__main__":
+    main()
